@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Lofi</title>
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: #000;
+    }
+    .wrap {
+      position: fixed;
+      inset: 0;
+      display: grid;
+      place-items: center;
+    }
+    iframe {
+      width: min(100vw, 1280px);
+      height: min(100vh, 720px);
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <iframe
+      src="https://www.youtube.com/embed/jfKfPfyJRdk?autoplay=1&playsinline=1&mute=1&controls=0&disablekb=1&rel=0&modestbranding=1"
+      allow="autoplay; encrypted-media; picture-in-picture"
+      allowfullscreen
+      referrerpolicy="origin-when-cross-origin"
+    ></iframe>
+  </div>
+
+  <script>
+    // Клик по странице включает звук (Safari/Chrome часто требуют user gesture)
+    document.addEventListener("click", () => {
+      const iframe = document.querySelector("iframe");
+      if (!iframe) return;
+
+      const url = new URL(iframe.src);
+      url.searchParams.set("mute", "0");
+      iframe.src = url.toString();
+    }, { once: true });
+  </script>
+</body>
+</html>
